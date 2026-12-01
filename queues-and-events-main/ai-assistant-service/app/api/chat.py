@@ -1,27 +1,26 @@
-
 from fastapi import APIRouter, HTTPException
 from openai import OpenAIError
 
-# Import DTOs
 from app.schemas.chat import ChatRequest, ChatResponse
-
-# Import service function
 from app.services.chat_service import generate_chat_response
 
 
-# Create router
 router = APIRouter()
 
 
 @router.post("/ai/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
 
-    try:
-        # Call service layer
-        answer = generate_chat_response(request.message)
+    if not request.message.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty"
+        )
 
-        # Return response DTO
-        return ChatResponse(answer=answer)
+    try:
+        result = generate_chat_response(request.message)
+
+        return ChatResponse(**result)
 
     except OpenAIError:
         raise HTTPException(

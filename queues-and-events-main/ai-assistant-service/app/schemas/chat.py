@@ -10,5 +10,16 @@ class ChatRequest(BaseModel):
     )
 
 
+
+class SourceReference(BaseModel):
+    source: str
+    chunk_index: int | str
+
+
+
 class ChatResponse(BaseModel):
     answer: str
+    sources : list[SourceReference] = Field(
+
+        default_factory=list
+    )
