@@ -95,4 +95,40 @@ def build_chain():
 
     return chain
 
+def generate_rag_answer(question: str) -> dict:
 
+    if not question or not question.strip():
+        raise ValueError("Question cannot be empty.")
+
+    question = question.strip()
+
+    documents = retrieve_project_documents(question)
+
+    if not documents:
+        return {
+            "answer": "No relevant project information was found.",
+            "sources": []
+        }
+
+    context = build_context(documents)
+
+    chain = build_chain()
+
+    answer = chain.invoke({
+        "context": context,
+        "question": question
+    })
+
+    sources = []
+
+    for document in documents:
+
+        sources.append({
+            "source": document.metadata.get("source", "Unknown"),
+            "chunk_index": document.metadata.get("chunk_index", "Unknown")
+        })
+
+    return {
+        "answer": answer,
+        "sources": sources
+    }
