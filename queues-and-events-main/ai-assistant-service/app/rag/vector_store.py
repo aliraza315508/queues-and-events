@@ -79,3 +79,4 @@ def get_vector_store() -> PGVectorStore:
         table_name=TABLE_NAME,
         embedding_service=embeddings
     )
+
