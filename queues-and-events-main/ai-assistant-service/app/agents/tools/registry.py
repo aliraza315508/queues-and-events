@@ -1,3 +1,4 @@
+
 from app.agents.tools.order_tool import (
     get_order_status
 )
@@ -22,6 +23,10 @@ from app.agents.tools.notification_tool import (
     get_notification_status
 )
 
+from app.agents.tools.rag_tool import (
+    search_project_knowledge
+)
+
 
 ADMIN_TOOLS = [
     get_order_status,
@@ -29,5 +34,6 @@ ADMIN_TOOLS = [
     get_product_details,
     get_inventory_status,
     get_payment_status,
-    get_notification_status
+    get_notification_status,
+    search_project_knowledge
 ]
