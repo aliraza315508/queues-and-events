@@ -1,3 +1,4 @@
+
 import './App.css'
 import { useState } from 'react'
 
@@ -15,12 +16,14 @@ import NotificationSummary from './components/Dashboard/NotificationSummary/Noti
 import OrdersPage from './pages/OrdersPage'
 import PaymentsPage from './pages/PaymentsPage'
 import NotificationsPage from './pages/NotificationsPage'
-import AIAssistant from './components/AIAssistant/AIAssistant'
 
 // Service pages
 import CustomersPage from './pages/CustomersPage'
 import ProductsPage from './pages/ProductsPage'
 import InventoryPage from './pages/InventoryPage'
+
+// AI Assistant
+import AIAssistant from './components/AIAssistant/AIAssistant'
 
 
 export default function App() {
@@ -38,21 +41,22 @@ export default function App() {
         {activePage === 'overview' && (
           <>
             <DashboardHeader showOverviewActions />
+
             <div className="overview-body">
-            <SummaryGrid />
+              <SummaryGrid />
 
-            <div className="dashboard-row">
-              <div className="dashboard-column">
-                <RecentOrders />
-                <OrderOverview />
-              </div>
+              <div className="dashboard-row">
+                <div className="dashboard-column">
+                  <RecentOrders />
+                  <OrderOverview />
+                </div>
 
-              <div className="dashboard-column">
-                <LowStockItems />
-                <QuickLinks onNavigate={setActivePage} />
-                <NotificationSummary />
+                <div className="dashboard-column">
+                  <LowStockItems />
+                  <QuickLinks onNavigate={setActivePage} />
+                  <NotificationSummary />
+                </div>
               </div>
-            </div>
             </div>
           </>
         )}
@@ -63,8 +67,12 @@ export default function App() {
         {activePage === 'orders' && <OrdersPage />}
         {activePage === 'payments' && <PaymentsPage />}
         {activePage === 'notifications' && <NotificationsPage />}
-        {activePage === 'notifications' && <NotificationsPage />}
+
       </main>
+
+      {/* Global floating AI Assistant */}
+      <AIAssistant />
+
     </div>
   )
-}    
+}

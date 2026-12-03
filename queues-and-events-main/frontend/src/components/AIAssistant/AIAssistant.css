@@ -168,3 +168,147 @@
   }
 
 }
+
+
+
+/* ========================================
+   7. CHAT MESSAGES
+   ======================================== */
+
+.ai-chat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-message {
+  flex-shrink: 0;
+  max-width: 90%;
+
+  padding: 12px 14px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ai-message-user {
+  align-self: flex-end;
+
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+
+  border-bottom-right-radius: 3px;
+}
+
+.ai-message-assistant {
+  align-self: flex-start;
+
+  background: var(--color-table-header-bg);
+  color: var(--color-heading);
+
+  border-bottom-left-radius: 3px;
+}
+
+
+/* ========================================
+   8. CHAT INPUT FORM
+   ======================================== */
+
+.ai-chat-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  padding: 12px;
+
+  border-top: 1px solid var(--color-border);
+
+  background: var(--color-card);
+}
+
+.ai-chat-input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 12px;
+
+  background: var(--color-card);
+  color: var(--color-text);
+
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+
+  outline: none;
+}
+
+.ai-chat-input:focus {
+  border-color: var(--color-sidebar-hover);
+}
+
+
+/* ========================================
+   9. SEND BUTTON
+   ======================================== */
+
+.ai-send-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.ai-send-button:hover:not(:disabled) {
+  background: var(--color-sidebar-hover);
+}
+
+.ai-send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-send-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* ========================================
+   10. ERROR MESSAGE
+   ======================================== */
+
+.ai-error-message {
+  padding: 10px 12px;
+
+  background: #fbe8e6;
+  color: #9b2929;
+
+  border: 1px solid #e9c4c0;
+  border-radius: 8px;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
