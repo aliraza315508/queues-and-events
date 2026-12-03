@@ -312,3 +312,391 @@
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* ========================================
+   11. MARKDOWN RESPONSE FORMATTING
+   ======================================== */
+
+.ai-markdown {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.ai-markdown > :first-child {
+  margin-top: 0;
+}
+
+.ai-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.ai-markdown p {
+  margin: 0 0 10px;
+}
+
+.ai-markdown h1,
+.ai-markdown h2,
+.ai-markdown h3,
+.ai-markdown h4,
+.ai-markdown h5,
+.ai-markdown h6 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+
+  font-size: 16px;
+  line-height: 1.4;
+
+  margin: 12px 0 8px;
+}
+
+.ai-markdown strong {
+  font-weight: 700;
+}
+
+.ai-markdown ul,
+.ai-markdown ol {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+}
+
+.ai-markdown ul {
+  list-style-type: disc;
+}
+
+.ai-markdown ol {
+  list-style-type: decimal;
+}
+
+.ai-markdown li {
+  margin-bottom: 5px;
+}
+
+.ai-markdown li > p {
+  margin: 0;
+}
+
+
+/* ========================================
+   12. CODE FORMATTING
+   ======================================== */
+
+.ai-markdown code {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+
+  background: rgb(18 61 43 / 9%);
+
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.ai-markdown pre {
+  max-width: 100%;
+
+  padding: 12px;
+
+  background: #073d2b;
+  color: #fffaf0;
+
+  border-radius: 8px;
+
+  overflow-x: auto;
+  white-space: pre;
+
+  margin: 10px 0;
+}
+
+.ai-markdown pre code {
+  background: transparent;
+  color: inherit;
+
+  padding: 0;
+  white-space: inherit;
+}
+
+.ai-markdown blockquote {
+  margin: 10px 0;
+
+  padding: 8px 12px;
+
+  border-left: 3px solid var(--color-sidebar-hover);
+
+  background: rgb(18 61 43 / 5%);
+}
+
+.ai-markdown hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+
+  margin: 12px 0;
+}
+
+
+/* ========================================
+   13. MARKDOWN TABLES
+   ======================================== */
+
+.ai-markdown table {
+  display: block;
+  max-width: 100%;
+
+  border-collapse: collapse;
+
+  overflow-x: auto;
+
+  font-size: 12px;
+
+  margin: 10px 0;
+}
+
+.ai-markdown th,
+.ai-markdown td {
+  padding: 7px 9px;
+
+  border: 1px solid var(--color-border);
+
+  text-align: left;
+}
+
+.ai-markdown th {
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+
+  font-weight: 600;
+}
+
+.ai-markdown td {
+  background: var(--color-card);
+}
+
+
+/* ========================================
+   14. RAG SOURCE REFERENCES
+   ======================================== */
+
+.ai-sources {
+  white-space: normal;
+
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.ai-sources-title {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: var(--color-sidebar);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  user-select: none;
+
+  list-style: none;
+}
+
+.ai-sources-title::-webkit-details-marker {
+  display: none;
+}
+
+.ai-sources-title svg {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+}
+
+.ai-sources-arrow {
+  margin-left: auto;
+
+  transition: transform 0.2s;
+}
+
+.ai-sources[open] .ai-sources-arrow {
+  transform: rotate(180deg);
+}
+
+.ai-sources-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  margin-top: 10px;
+}
+
+
+/* ========================================
+   15. INDIVIDUAL SOURCE CARDS
+   ======================================== */
+
+.ai-source-item {
+  padding: 9px;
+
+  background: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+
+  overflow-wrap: anywhere;
+}
+
+.ai-source-name {
+  color: var(--color-sidebar);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ai-source-metadata {
+  margin-top: 3px;
+
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.ai-source-path {
+  margin-top: 5px;
+
+  font-family: Consolas, monospace;
+  font-size: 10px;
+
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+
+
+/* ========================================
+   16. ANIMATED THINKING INDICATOR
+   ======================================== */
+
+.ai-thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ai-thinking-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ai-thinking-dots span {
+  display: block;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--color-sidebar-hover);
+
+  animation: ai-thinking-bounce 1.2s infinite;
+}
+
+.ai-thinking-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ai-thinking-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes ai-thinking-bounce {
+
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ai-thinking-dots span {
+    animation: none;
+  }
+
+}
+
+
+/* ========================================
+   17. ERROR DETAILS
+   ======================================== */
+
+.ai-error-message {
+  flex-shrink: 0;
+}
+
+.ai-error-title {
+  font-size: 13px;
+  font-weight: 700;
+
+  margin-bottom: 5px;
+}
+
+.ai-error-description {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   18. RETRY BUTTON
+   ======================================== */
+
+.ai-retry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  margin-top: 10px;
+  padding: 6px 12px;
+
+  background: transparent;
+  color: #9b2929;
+
+  border: 1px solid #9b2929;
+  border-radius: 6px;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.ai-retry-button:hover:not(:disabled) {
+  background: #f3d4d0;
+}
+
+.ai-retry-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ai-retry-button svg {
+  width: 15px;
+  height: 15px;
+}
+

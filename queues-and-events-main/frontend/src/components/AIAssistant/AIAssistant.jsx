@@ -1,8 +1,15 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+
 import { sendChatMessage } from '../../api/aiAssistantApi'
+import SourceReferences from './SourceReferences'
+
 import './AIAssistant.css'
+
 
 
 function BotIcon() {
@@ -54,7 +61,11 @@ export default function AIAssistant() {
 
   const [error, setError] = useState('')
 
+  const [failedMessage, setFailedMessage] = useState('')
+
   const messagesEndRef = useRef(null)
+
+  const requestInProgressRef = useRef(false)
 
 
   // Automatically scroll to the latest message.
@@ -71,17 +82,26 @@ export default function AIAssistant() {
 
 
   // Submit a message to the AI service.
-  async function handleSend(event) {
 
-    event.preventDefault()
+async function submitMessage(message, isRetry = false) {
 
-    const message = input.trim()
+  message = message.trim()
 
-    if (!message || isLoading) {
-      return
-    }
+  if (!message || requestInProgressRef.current) {
+    return
+  }
 
-    setError('')
+
+  // Immediately lock new requests.
+  requestInProgressRef.current = true
+
+  setError('')
+  setFailedMessage('')
+  setIsLoading(true)
+
+
+  // Do not duplicate the user message when retrying.
+  if (!isRetry) {
 
     setMessages(previous => [
       ...previous,
@@ -92,33 +112,54 @@ export default function AIAssistant() {
     ])
 
     setInput('')
-    setIsLoading(true)
 
-    try {
-
-      const response = await sendChatMessage(message)
-
-      setMessages(previous => [
-        ...previous,
-        {
-          role: 'assistant',
-          content: response.answer,
-          sources: response.sources || []
-        }
-      ])
-
-    } catch {
-
-      setError(
-        'Unable to connect to the AI Assistant. Please try again.'
-      )
-
-    } finally {
-
-      setIsLoading(false)
-
-    }
   }
+
+
+  try {
+
+    const response = await sendChatMessage(message)
+
+    setMessages(previous => [
+      ...previous,
+      {
+        role: 'assistant',
+        content: response.answer,
+        sources: Array.isArray(response.sources)
+          ? response.sources
+          : []
+      }
+    ])
+
+
+  } catch (error) {
+
+    setError(
+      error.message ||
+      'Something went wrong. Please try again.'
+    )
+
+    setFailedMessage(message)
+
+
+  } finally {
+
+    requestInProgressRef.current = false
+
+    setIsLoading(false)
+
+  }
+}
+
+
+function handleSend(event) {
+
+  event.preventDefault()
+
+  submitMessage(input)
+
+}
+
 
 
   return createPortal(
@@ -175,36 +216,142 @@ export default function AIAssistant() {
             </div>
 
 
-            {messages.map((message, index) => (
+          
+{messages.map((message, index) => (
 
-              <div
-                key={index}
-                className={`ai-message ai-message-${message.role}`}
-              >
+  <div
+    key={index}
+    className={`ai-message ai-message-${message.role}`}
+  >
 
-                {message.content}
+    {message.role === 'assistant' ? (
 
-              </div>
+      <>
 
-            ))}
+        <div className="ai-markdown">
+
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            skipHtml
+            disallowedElements={['img']}
+            components={{
+              a: ({ children }) => (
+                <span>{children}</span>
+              )
+            }}
+          >
+            {message.content}
+          </ReactMarkdown>
+
+        </div>
+
+        <SourceReferences
+          sources={message.sources}
+        />
+
+      </>
+
+    ) : (
+
+      message.content
+
+    )}
+
+  </div>
+
+))}
 
 
-            {isLoading && (
 
-              <div className="ai-message ai-message-assistant">
-                Thinking...
-              </div>
+     
+{isLoading && (
 
-            )}
+  <div className="ai-message ai-message-assistant">
+
+    <div className="ai-thinking" role="status">
+
+      <span>Thinking</span>
+
+      <div
+        className="ai-thinking-dots"
+        aria-hidden="true"
+      >
+
+        <span />
+        <span />
+        <span />
+
+      </div>
+
+    </div>
+
+  </div>
+
+)}
 
 
-            {error && (
 
-              <div className="ai-error-message">
-                {error}
-              </div>
+    
+{error && (
 
-            )}
+  <div className="ai-error-message">
+
+    <div
+      className="ai-error-title"
+      role="alert"
+    >
+
+      Request failed
+
+    </div>
+
+    <div className="ai-error-description">
+
+      {error}
+
+    </div>
+
+
+    {failedMessage && (
+
+      <button
+
+        type="button"
+
+        className="ai-retry-button"
+
+        disabled={isLoading}
+
+        onClick={() =>
+          submitMessage(failedMessage, true)
+        }
+
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 7v5h-5" />
+          <path d="M4 17v-5h5" />
+          <path d="M6 8a7 7 0 0 1 12-2l2 6" />
+          <path d="M18 16a7 7 0 0 1-12 2l-2-6" />
+        </svg>
+
+        Retry
+
+      </button>
+
+    )}
+
+  </div>
+
+)}
 
 
             <div ref={messagesEndRef} />
