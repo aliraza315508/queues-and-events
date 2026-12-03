@@ -2,30 +2,31 @@
 import asyncio
 import os
 from functools import lru_cache
-from pathlib import Path
+from app.core.config import (
+    AI_DATABASE_URL,
+    EMBEDDING_DIMENSIONS,
+    VECTOR_TABLE_NAME
+)
 from threading import Thread
 
-from dotenv import load_dotenv
+
 from langchain_postgres import PGEngine, PGVectorStore
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.rag.embeddings import get_embedding_model
 
 
-# Load environment variables.
-SERVICE_ROOT = Path(__file__).resolve().parents[2]
-load_dotenv(SERVICE_ROOT / ".env")
 
 
-# Database configuration.
-TABLE_NAME = "project_documents"
-VECTOR_DIMENSIONS = 1536
+
+
+
 
 
 @lru_cache(maxsize=1)
 def get_pg_engine() -> PGEngine:
 
-    database_url = os.getenv("AI_DATABASE_URL")
+    database_url = AI_DATABASE_URL
 
     if not database_url:
         raise ValueError(
@@ -57,14 +58,13 @@ def get_pg_engine() -> PGEngine:
         url=database_url
     )
 
-
 def initialize_vector_table() -> None:
 
     engine = get_pg_engine()
 
     engine.init_vectorstore_table(
-        table_name=TABLE_NAME,
-        vector_size=VECTOR_DIMENSIONS
+        table_name=VECTOR_TABLE_NAME,
+        vector_size=EMBEDDING_DIMENSIONS
     )
 
 
@@ -76,7 +76,7 @@ def get_vector_store() -> PGVectorStore:
 
     return PGVectorStore.create_sync(
         engine=engine,
-        table_name=TABLE_NAME,
+        table_name=VECTOR_TABLE_NAME,
         embedding_service=embeddings
     )
 

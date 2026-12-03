@@ -3,7 +3,21 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
+
+
+from app.core.config import (
+    OPENAI_API_KEY,
+    LLM_MODEL,
+    LLM_TEMPERATURE,
+    LLM_MAX_TOKENS,
+    LLM_TIMEOUT,
+    LLM_MAX_RETRIES
+)
+
 from app.rag.retriever import retrieve_project_documents
+
+
+
 
 
 def build_context(documents: list[Document]) -> str:
@@ -75,11 +89,12 @@ Administrator Question:
 def build_llm() -> ChatOpenAI:
 
     return ChatOpenAI(
-        model="gpt-4.1-mini",
-        temperature=0,
-        max_tokens=1000,
-        timeout=30,
-        max_retries=2
+        api_key=OPENAI_API_KEY,
+        model=LLM_MODEL,
+        temperature=LLM_TEMPERATURE,
+        max_tokens=LLM_MAX_TOKENS,
+        timeout=LLM_TIMEOUT,
+        max_retries=LLM_MAX_RETRIES
     )
 
 
