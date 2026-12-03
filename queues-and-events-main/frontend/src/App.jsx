@@ -15,6 +15,7 @@ import NotificationSummary from './components/Dashboard/NotificationSummary/Noti
 import OrdersPage from './pages/OrdersPage'
 import PaymentsPage from './pages/PaymentsPage'
 import NotificationsPage from './pages/NotificationsPage'
+import AIAssistant from './components/AIAssistant/AIAssistant'
 
 // Service pages
 import CustomersPage from './pages/CustomersPage'
@@ -62,7 +63,8 @@ export default function App() {
         {activePage === 'orders' && <OrdersPage />}
         {activePage === 'payments' && <PaymentsPage />}
         {activePage === 'notifications' && <NotificationsPage />}
+        {activePage === 'notifications' && <NotificationsPage />}
       </main>
     </div>
   )
-}
+}    

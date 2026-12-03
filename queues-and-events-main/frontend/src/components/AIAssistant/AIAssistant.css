@@ -1,0 +1,170 @@
+
+/* ========================================
+   1. FLOATING CHAT CONTAINER
+   ======================================== */
+
+.ai-assistant {
+  position: fixed;
+  right: var(--space-2xl);
+  bottom: var(--space-2xl);
+  z-index: 9999;
+
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+
+/* ========================================
+   2. FLOATING CHAT BUTTON
+   ======================================== */
+
+.ai-chat-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+
+  padding: 14px 22px;
+
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+
+  border: 1px solid var(--color-sidebar-hover);
+  border-radius: var(--radius-pill);
+
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 20px rgb(18 61 43 / 25%);
+
+  transition: background 0.2s;
+}
+
+.ai-chat-button:hover {
+  background: var(--color-sidebar-hover);
+}
+
+.ai-chat-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+
+/* ========================================
+   3. CHAT WINDOW
+   ======================================== */
+
+.ai-chat-window {
+  display: flex;
+  flex-direction: column;
+
+  width: 380px;
+  height: 480px;
+
+  max-width: calc(100vw - 48px);
+  max-height: calc(100dvh - 48px);
+
+  background: var(--color-card);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+
+  box-shadow: 0 8px 30px rgb(18 61 43 / 20%);
+
+  overflow: hidden;
+}
+
+
+/* ========================================
+   4. CHAT HEADER
+   ======================================== */
+
+.ai-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: var(--space-lg);
+
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+}
+
+.ai-chat-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.ai-chat-title h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 20px;
+}
+
+.ai-chat-title svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ai-chat-close {
+  background: transparent;
+  color: var(--color-sidebar-text);
+  border: none;
+
+  font-size: 26px;
+  cursor: pointer;
+
+  border-radius: var(--radius-small);
+}
+
+.ai-chat-close:hover {
+  background: var(--color-sidebar-hover);
+}
+
+
+/* ========================================
+   5. CHAT BODY
+   ======================================== */
+
+.ai-chat-body {
+  flex: 1;
+  min-height: 0;
+
+  padding: var(--space-lg);
+  overflow-y: auto;
+}
+
+.ai-welcome-message {
+  padding: var(--space-md);
+
+  background: var(--color-table-header-bg);
+  color: var(--color-heading);
+
+  border-radius: var(--radius-small);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   6. MOBILE SCREENS
+   ======================================== */
+
+@media (max-width: 700px) {
+
+  .ai-assistant {
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+  }
+
+  .ai-chat-window {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+  }
+
+}
