@@ -7,6 +7,12 @@ __pycache__/
 
 # Environment variables and API secrets
 .env
+.env.*
+!.env.example
 
 # Testing cache
 .pytest_cache/
+
+# Application logs
+*.log
+logs/
