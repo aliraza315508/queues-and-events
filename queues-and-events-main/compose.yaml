@@ -146,6 +146,51 @@ services:
       - rabbitmq-data:/var/lib/rabbitmq
     restart: unless-stopped
 
+ 
+ 
+  # Python RAG AI Assistant.
+  ai-assistant-service:
+    build:
+      context: ./ai-assistant-service
+      dockerfile: Dockerfile
+
+    container_name: ai-assistant-service
+
+    env_file:
+      - ./ai-assistant-service/.env
+      - ./ai-assistant-service/.env.docker
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    depends_on:
+      ai-postgres:
+        condition: service_healthy
+
+    volumes:
+      - ./README.md:/workspace/README.md:ro
+      - ./order-service/src/main/java:/workspace/order-service/src/main/java:ro
+      - ./customer-service/src/main/java:/workspace/customer-service/src/main/java:ro
+      - ./product-service/src/main/java:/workspace/product-service/src/main/java:ro
+      - ./inventory-service/src/main/java:/workspace/inventory-service/src/main/java:ro
+      - ./payment-service/src/main/java:/workspace/payment-service/src/main/java:ro
+      - ./notification-service/src/main/java:/workspace/notification-service/src/main/java:ro
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    restart: unless-stopped
+
+   
+
 volumes:
   order-postgres-data:
   customer-postgres-data:
