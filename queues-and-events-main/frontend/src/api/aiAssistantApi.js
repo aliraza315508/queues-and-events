@@ -37,8 +37,11 @@ function getErrorMessage(status) {
 }
 
 
-export async function sendChatMessage(message, signal) {
-
+export async function sendChatMessage(
+  message,
+  signal,
+  history = []
+) {
   const controller = new AbortController()
 
   let timedOut = false
@@ -70,9 +73,10 @@ export async function sendChatMessage(message, signal) {
         'Content-Type': 'application/json'
       },
 
-      body: JSON.stringify({
-        message: message
-      }),
+  body: JSON.stringify({
+  message: message,
+  history: history
+}),
 
       signal: controller.signal
 

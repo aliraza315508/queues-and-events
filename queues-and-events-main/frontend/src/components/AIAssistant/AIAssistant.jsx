@@ -67,6 +67,8 @@ export default function AIAssistant() {
 
   const requestInProgressRef = useRef(false)
 
+  const conversationHistoryRef = useRef([])
+
 
   // Automatically scroll to the latest message.
   useEffect(() => {
@@ -118,8 +120,24 @@ async function submitMessage(message, isRetry = false) {
 
   try {
 
-    const response = await sendChatMessage(message)
+const response = await sendChatMessage(
+  message,
+  undefined,
+  conversationHistoryRef.current
+)
 
+// Store successfully completed conversation turns.
+conversationHistoryRef.current = [
+  ...conversationHistoryRef.current,
+  {
+    role: 'user',
+    content: message
+  },
+  {
+    role: 'assistant',
+    content: response.answer.slice(0, 6000)
+  }
+].slice(-10)
     setMessages(previous => [
       ...previous,
       {

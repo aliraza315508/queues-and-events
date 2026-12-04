@@ -29,8 +29,9 @@ def chat(request: ChatRequest):
     try:
 
         result = generate_chat_response(
-            request.message
-        )
+    request.message,
+    request.history
+)
 
         return ChatResponse(**result)
 
